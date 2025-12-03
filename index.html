@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alchemy Stars - レベニューシェア型のシステム・アプリ開発サービス</title>
+    <meta name="description" content="初期費用を大幅に抑えたレベニューシェア型のシステム・アプリ開発。Alchemy Starsがあなたのビジネスを成功に導きます。">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome - CDN with preconnect and fallback -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" id="fontawesome-cdn" />
+    <script>
+        // Font Awesome CDNフォールバック
+        (function() {
+            function checkFontAwesome() {
+                const testIcon = document.createElement('i');
+                testIcon.className = 'fas fa-check';
+                testIcon.style.position = 'absolute';
+                testIcon.style.visibility = 'hidden';
+                testIcon.style.fontSize = '1px';
+                document.body.appendChild(testIcon);
+                
+                setTimeout(function() {
+                    const computedStyle = window.getComputedStyle(testIcon, ':before');
+                    const content = computedStyle.getPropertyValue('content');
+                    const fontFamily = computedStyle.getPropertyValue('font-family');
+                    
+                    if ((!content || content === 'none' || content === '""') && (!fontFamily || !fontFamily.includes('Font Awesome'))) {
+                        loadFallbackCDN();
+                    }
+                    
+                    document.body.removeChild(testIcon);
+                }, 500);
+            }
+            
+            function loadFallbackCDN() {
+                const fallbackCDNs = [
+                    'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css',
+                    'https://use.fontawesome.com/releases/v6.5.1/css/all.css'
+                ];
+                
+                let currentIndex = 0;
+                
+                function tryNext() {
+                    if (currentIndex < fallbackCDNs.length) {
+                        const link = document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = fallbackCDNs[currentIndex];
+                        link.crossOrigin = 'anonymous';
+                        link.onload = function() {
+                            console.log('Font Awesome loaded from fallback CDN:', fallbackCDNs[currentIndex]);
+                        };
+                        link.onerror = function() {
+                            currentIndex++;
+                            tryNext();
+                        };
+                        document.head.appendChild(link);
+                    } else {
+                        console.warn('Font Awesome could not be loaded from any CDN. Icons may not display correctly.');
+                    }
+                }
+                
+                tryNext();
+            }
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', checkFontAwesome);
+            } else {
+                checkFontAwesome();
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Liquid Background -->
+    <div class="liquid-background">
+        <div class="liquid-blob blob-1"></div>
+        <div class="liquid-blob blob-2"></div>
+        <div class="liquid-blob blob-3"></div>
+        <div class="liquid-blob blob-4"></div>
+    </div>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Alchemy Stars</h1>
+                    <span class="logo-subtitle">レベニューシェア開発サービス</span>
+                </div>
+                <!-- PCでもナビゲーションリストは非表示、ハンバーガーのみ -->
+                <div class="header-actions">
+                    <a href="#contact" class="cta-button header-cta">お問い合わせ</a>
+                <button class="mobile-menu-toggle" aria-label="メニューを開く">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KVセクション -->
+    <section id="top" class="kv section">
+        <div class="kv-content">
+            <div class="container">
+                <div class="kv-text">
+                    <div class="kv-badge">
+                        <span class="badge-icon"><i class="fas fa-check"></i></span>
+                        <span class="badge-text">資金調達前の起業家・新規事業責任者へ</span>
+                    </div>
+                    <h2 class="kv-title">
+                        あなたの"熱量"を<br>
+                        <span class="highlight">初期費用10分の1</span>で<br>
+                        <span class="highlight-text">確かなプロダクト</span>に。
+                    </h2>
+                    <p class="kv-description">
+                        「アイデアはあるが資金がない」「エンジニアがいない」<br>
+                        そんな壁を突破する、デポジット型レベニューシェア。<br>
+                        リスクを極限まで抑え、最短2週間で市場検証へ。
+                    </p>
+                    
+                    <div class="kv-buttons">
+                        <a href="https://line.me/R/ti/p/@yourlineid" class="line-button" target="_blank">
+                            <i class="fab fa-line"></i>
+                            <div class="line-button-content">
+                                <span class="line-button-title">公式LINEで相談する</span>
+                                <span class="line-button-subtitle">24時間受付中</span>
+                            </div>
+                        </a>
+                        <div class="kv-campaign-note">
+                            <span class="note-highlight">残り枠わずか</span> デポジット30万円OFFキャンペーン中
+                        </div>
+                    </div>
+
+                    <div class="kv-trust-simple">
+                        <div class="trust-simple-item">
+                            <i class="fas fa-rocket"></i>
+                            <span>最短2週間で着手</span>
+                        </div>
+                        <div class="trust-simple-item">
+                            <i class="fas fa-handshake"></i>
+                            <span>年間12社の伴走実績</span>
+                        </div>
+                        <div class="trust-simple-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>失敗時のリスク最小化</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="kv-visual">
+                    <div class="kv-icon-group">
+                        <div class="kv-main-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                        <div class="kv-sub-icon icon-1 floating">
+                            <i class="fas fa-code"></i>
+                </div>
+                        <div class="kv-sub-icon icon-2 floating-delay">
+                            <i class="fas fa-chart-line"></i>
+            </div>
+        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- サービス概要 -->
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">レベニューシェア型</span>のシステム・アプリ開発サービスとは</h2>
+            <div class="about-content glass-card">
+                <div class="about-text">
+                    <p class="lead">
+                        通常のシステム開発では、開発前に高額な初期費用が必要ですが、
+                        私たちのレベニューシェア型サービスでは、<strong>開発費用を通常の10分の1</strong>に抑えながら、
+                        質の高いシステム開発を実現します。
+                    </p>
+                    <p>
+                        開発したシステムやアプリから生まれる収益を
+                        一定期間、一定割合でシェアしていただくことで、
+                        初期投資負担を軽減し、成功に向けてパートナーとして成長していく
+                        新しいビジネスモデルです。
+                    </p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-yen-sign"></i>
+                        </div>
+                        <h3>開発費用10分の1</h3>
+                        <p>通常の開発費用を大幅に削減できます</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>成功報酬型</h3>
+                        <p>収益が上がってからの支払いで安心</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>リスク分散</h3>
+                        <p>開発リスクを開発側と共有します</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- レベニューシェアとは -->
+    <section id="revenue-share" class="section revenue-share">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">レベニューシェア</span>とは</h2>
+            <div class="revenue-share-content glass-card">
+                <div class="revenue-share-visual">
+                    <div class="share-diagram">
+                        <div class="share-item client">
+                            <div class="share-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>お客様</h4>
+                            <p>アイデア・事業者</p>
+                        </div>
+                        <div class="share-arrow">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>収益分配</span>
+                        </div>
+                        <div class="share-item developer">
+                            <div class="share-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4>Alchemy Stars</h4>
+                            <p>開発パートナー</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="revenue-share-text">
+                    <h3>仕組みはシンプル</h3>
+                    <ul class="share-flow">
+                        <li>
+                            <div class="flow-number">1</div>
+                            <div class="flow-content">
+                                <h4>低コストで開発開始</h4>
+                                <p>通常の開発費用を10分の1に抑えて開発を開始</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flow-number">2</div>
+                            <div class="flow-content">
+                                <h4>システムを利用してもらう</h4>
+                                <p>ビジネスを展開し、収益を発生させる</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flow-number">3</div>
+                            <div class="flow-content">
+                                <h4>収益の一部をシェア</h4>
+                                <p>契約期間中、一定割合の収益を開発費として支払う</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 製作可能な例 (6つに増量) -->
+    <section id="examples" class="section examples section-scrollable">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">製作可能な例</span></h2>
+            <div class="examples-grid">
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>ECアプリ・サイト</h3>
+                    <p>商品管理から決済、配送管理まで一貫したECシステム。ユーザー体験を重視したデザインで購買率を向上させます。</p>
+                    <div class="example-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Stripe</span>
+                    </div>
+                </div>
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>マッチングアプリ</h3>
+                    <p>ユーザー同士を繋ぐマッチングプラットフォーム。リアルタイムチャットやプッシュ通知など、アプリならではの機能を実装。</p>
+                    <div class="example-tags">
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Real-time</span>
+                    </div>
+                </div>
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>予約管理システム</h3>
+                    <p>美容室、サロン、飲食店向けの予約管理システム。LINE連携によるスムーズな予約フローで機会損失を防ぎます。</p>
+                    <div class="example-tags">
+                        <span class="tag">LINE API</span>
+                        <span class="tag">React</span>
+                    </div>
+                </div>
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>動画配信プラットフォーム</h3>
+                    <p>会員限定の動画配信やライブストリーミングを実現。課金システムと連動したコンテンツ管理が可能です。</p>
+                    <div class="example-tags">
+                        <span class="tag">AWS IVS</span>
+                        <span class="tag">Next.js</span>
+                    </div>
+                </div>
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>位置情報サービス</h3>
+                    <p>GPSを活用した店舗検索やデリバリー追跡アプリ。地図機能と連動した直感的なUIを提供します。</p>
+                    <div class="example-tags">
+                        <span class="tag">Google Maps</span>
+                        <span class="tag">Geolocation</span>
+                    </div>
+                </div>
+                <div class="example-card glass-card">
+                    <div class="example-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>社内業務DXツール</h3>
+                    <p>勤怠管理、日報、経費精算などの社内業務を効率化。独自の業務フローに合わせたカスタム開発が可能です。</p>
+                    <div class="example-tags">
+                        <span class="tag">Cloud</span>
+                        <span class="tag">SaaS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="examples-footer">
+                <p class="examples-highlight">これらが全て、最小の初期費用でスタート可能！</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3つのメリット -->
+    <section id="benefits" class="section benefits">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">3つのメリット</span></h2>
+            <div class="benefits-grid">
+                <div class="benefit-card glass-card">
+                    <div class="benefit-number">01</div>
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>リスクを最小限に</h3>
+                    <p>
+                        通常の開発費用を10分の1に抑えることで、初期投資負担を大幅に軽減。
+                        ビジネスを試すハードルが下がります。
+                    </p>
+                    <ul class="benefit-details">
+                        <li>開発費用10分の1</li>
+                        <li>初期投資の負担軽減</li>
+                        <li>失敗時のリスク軽減</li>
+                    </ul>
+                </div>
+                <div class="benefit-card glass-card">
+                    <div class="benefit-number">02</div>
+                    <div class="benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>スピード感のある開発</h3>
+                    <p>
+                        資金調達に時間をかけずに、すぐに開発を開始できます。
+                        競合他社よりも早く市場に参入できます。
+                    </p>
+                    <ul class="benefit-details">
+                        <li>最短2週間から開発可能</li>
+                        <li>資金調達の手間不要</li>
+                        <li>早期市場参入</li>
+                    </ul>
+                </div>
+                <div class="benefit-card glass-card">
+                    <div class="benefit-number">03</div>
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>パートナーシップ</h3>
+                    <p>
+                        開発側も成功に関心を持つため、より良いサービスを
+                        一緒に作り上げていくパートナーとして関わります。
+                    </p>
+                    <ul class="benefit-details">
+                        <li>開発側も成功へのコミットメント</li>
+                        <li>継続的な改善サポート</li>
+                        <li>長期的なパートナーシップ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 通常の開発とAlchemyStarsの比較 -->
+    <section id="comparison" class="section comparison">
+        <div class="container">
+            <h2 class="section-title">なぜ、こんな<span class="highlight">ビジネスモデル</span>ができるのか？</h2>
+            <p class="section-subtitle">通常の開発会社とAlchemyStarsの違いをご覧ください</p>
+            
+            <div class="comparison-table glass-card">
+                <div class="comparison-header">
+                    <div class="comparison-column traditional">
+                        <h3>通常の開発会社</h3>
+                        <div class="company-type-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+                    <div class="comparison-column alchemy">
+                        <h3>AlchemyStars</h3>
+                        <div class="company-type-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-body">
+                    <div class="comparison-row">
+                        <div class="comparison-item traditional">
+                            <div class="item-number">1</div>
+                            <div class="item-content">
+                                <h4>大量の管理リソース・開発リソースが必要なため、コストが高い</h4>
+                            </div>
+                        </div>
+                        <div class="comparison-item alchemy">
+                            <div class="item-number">1</div>
+                            <div class="item-content">
+                                <h4>スキルの高い開発リソースとAI開発リソースを組み合わせ、コストを最適化</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-item traditional">
+                            <div class="item-number">2</div>
+                            <div class="item-content">
+                                <h4>組織運営のために、イニシャルコストがどうしても発生する</h4>
+                            </div>
+                        </div>
+                        <div class="comparison-item alchemy">
+                            <div class="item-number">2</div>
+                            <div class="item-content">
+                                <h4>組織体を意図的に小さくすることで、管理コストの最小化を実現（開発効果を最大化する、新しい組織スタイル）</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div class="comparison-item traditional">
+                            <div class="item-number">3</div>
+                            <div class="item-content">
+                                <h4>営業・ディレクション担当が必要なため、コミュニケーションコストが発生</h4>
+                            </div>
+                        </div>
+                        <div class="comparison-item alchemy">
+                            <div class="item-number">3</div>
+                            <div class="item-content">
+                                <h4>開発ディレクターが選任し、コミュニケーションツールを限定することで品質を落とさずコストを最小化</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代表者紹介 (Teamから変更) -->
+    <section id="team" class="section team">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">AlchemyStars</span>について</h2>
+            <p class="section-subtitle">開発責任者</p>
+            
+            <div class="representative-profile glass-card">
+                <div class="profile-content">
+                    <div class="profile-photo">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="代表">
+                    </div>
+                    <div class="profile-info">
+                        <h3>山田 太郎</h3>
+                        <p class="profile-role">Alchemy Stars 代表 / 開発責任者</p>
+                        <div class="profile-description">
+                            <p>
+                                「技術の力で、もっと多くのアイデアを形にしたい」という思いからAlchemy Starsを立ち上げました。
+                                大手SIerでの大規模システム開発から、スタートアップでのアジャイル開発まで、10年以上の経験を活かし、
+                                ビジネスの成功に直結する技術選定と開発を行っています。
+                            </p>
+                            <p>
+                                レベニューシェア型開発は、お客様と私たちが「同じ船に乗る」モデルです。
+                                単なる受発注の関係を超えて、共にリスクを取り、共に喜びを分かち合えるパートナーとして、
+                                あなたのビジネスを全力でサポートします。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 選べるプラン -->
+    <section id="plans" class="section plans">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">選べるプラン</span></h2>
+            <p class="section-subtitle">あなたのビジネスに合わせて、最適なプランをお選びいただけます</p>
+            
+            <div class="plans-grid">
+                <div class="plan-card small-start glass-card">
+                    <div class="plan-header">
+                        <div class="plan-badge">
+                            <i class="fas fa-rocket"></i>
+                            <span>スモールスタートプラン</span>
+                        </div>
+                        <h3>スモールスタートプラン</h3>
+                        <p class="plan-description">初期投資を最小限に抑えて、リスクを軽減して始めたい方に</p>
+                    </div>
+                    
+                    <div class="plan-price">
+                        <div class="plan-tag-deposit">デポジット費用</div>
+                        <div class="price-amount">
+                            <span class="price-number">80</span>
+                            <span class="price-unit">万円</span>
+                        </div>
+                        <p class="price-note">着手時のみ</p>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>デポジット80万円（着手時のみ）</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>レベニュー比率：高め設定</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>リスクを最小限に抑えてスタート</span>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-cta">
+                        <a href="#contact" class="plan-button small-start-btn">
+                            このプランで相談する
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="plan-card standard glass-card">
+                    <div class="plan-header">
+                        <div class="plan-badge">
+                            <i class="fas fa-building"></i>
+                            <span>スタンダードプラン</span>
+                        </div>
+                        <h3>スタンダードプラン</h3>
+                        <p class="plan-description">バランスの取れた初期投資で、長期的な収益最大化を目指す方に</p>
+                    </div>
+                    
+                    <div class="plan-price">
+                        <div class="plan-tag-deposit">デポジット費用</div>
+                        <div class="price-amount">
+                            <span class="price-number">200</span>
+                            <span class="price-unit">万円</span>
+                        </div>
+                        <p class="price-note">着手金100万円・納品時100万円</p>
+                    </div>
+                    
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>デポジット200万円（分割支払い対応）</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>レベニュー比率：低め設定</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-coins"></i>
+                            <span>長期的な収益最大化</span>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-cta">
+                        <a href="#contact" class="plan-button standard-btn">
+                            このプランで相談する
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- デポジットの役割 -->
+            <div class="deposit-info glass-card">
+                <h3 class="deposit-title"><i class="fas fa-info-circle"></i> デポジットの役割</h3>
+                <div class="deposit-content">
+                    <p>デポジット費用は、レベニューシェアの初期収益の保証金としてお預かりする金額です。</p>
+                    <p>本来は事業収益が発生した段階でレベニューシェア費用が発生しますが、AlchemyStarsの開発サービスでは、デポジットでお預かりした費用が消化されるまで、レベニューシェア費用をいただくことはありません。</p>
+                    <p>事業としての覚悟をお持ちいただき、共に成功へと向かっていくためにこのような仕組みにてご提供させていただいております。</p>
+                </div>
+            </div>
+            
+            <div class="plans-note">
+                <div class="note-item">
+                    <i class="fas fa-info-circle"></i>
+                    <p>詳細なレベニュー比率条件等については、ご提案し協議の上決定しております。</p>
+                </div>
+                <div class="note-item">
+                    <i class="fas fa-server"></i>
+                    <p>開発内容に応じ、別途クラウドサーバ・ドメイン等実費が発生する場合がございます。（5,000〜10,000円程度。内容に応じお見積時にご相談させていただきます。）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- スケール後の方針 -->
+    <section id="post-scale" class="section post-scale">
+        <div class="container">
+            <h2 class="section-title">さらに、<span class="highlight">スケール後</span>は方針をお選びいただきます</h2>
+            <p class="section-subtitle">ビジネスの成長段階に合わせて、最適な選択を</p>
+            
+            <div class="post-scale-grid">
+                <div class="scale-option continue-share glass-card">
+                    <div class="option-header">
+                        <div class="option-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>レベニューシェアを継続</h3>
+                    </div>
+                    <div class="option-content">
+                        <div class="option-benefits">
+                            <div class="benefit-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>リスクを最低限に</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>安定した収益モデル</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-users"></i>
+                                <span>継続的なパートナーシップ</span>
+                            </div>
+                        </div>
+                        <p class="option-description">
+                            開発後もAlchemyStarsとパートナーシップを継続し、技術サポートと共に成長を続けます。
+                            リスクを最小限に抑えながら、安定したビジネス展開が可能です。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="scale-option buyout glass-card">
+                    <div class="option-header">
+                        <div class="option-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>完全に権利を買取</h3>
+                    </div>
+                    <div class="option-content">
+                        <div class="option-benefits">
+                            <div class="benefit-item">
+                                <i class="fas fa-rocket"></i>
+                                <span>収益を拡大</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-crown"></i>
+                                <span>完全な権利移転</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>収益の最大化</span>
+                            </div>
+                        </div>
+                        <p class="option-description">
+                            AlchemyStarsから完全に権利を買い取り、独立したビジネスとして収益を100%獲得します。
+                            拡大期のビジネスに最適で、収益最大化を目指せます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scale-note">
+                <div class="note-item">
+                    <i class="fas fa-info-circle"></i>
+                    <p>タイミングや条件については、別途ご状況に応じて調整させていただきます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ご利用の流れ -->
+    <section id="flow" class="section flow section-scrollable">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">ご利用の流れ</span></h2>
+            <div class="flow-timeline">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content glass-card">
+                        <h3>お問い合わせ</h3>
+                        <p>公式LINEまたはお問い合わせフォームからご相談ください</p>
+                        <div class="step-time">所要時間: 1日</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content glass-card">
+                        <h3>ヒアリング</h3>
+                        <p>お客様のビジネスやアイデアについて詳しくお聞かせください</p>
+                        <div class="step-time">所要時間: 1-2日</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content glass-card">
+                        <h3>企画・提案</h3>
+                        <p>最適なソリューションをご提案し、収益シェアの条件を決定</p>
+                        <div class="step-time">所要時間: 3-5日</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content glass-card">
+                        <h3>契約・開発開始</h3>
+                        <p>契約締結後、すぐに開発を開始します</p>
+                        <div class="step-time">所要時間: 1日</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content glass-card">
+                        <h3>開発・テスト</h3>
+                        <p>定期的に進捗を共有しながら開発を進めます</p>
+                        <div class="step-time">所要時間: 2週間〜3ヶ月</div>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content glass-card">
+                        <h3>リリース・運用</h3>
+                        <p>システムをリリースし、収益化を支援します</p>
+                        <div class="step-time">継続的にサポート</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- よくある質問 -->
+    <section id="faq" class="section faq">
+        <div class="container">
+            <h2 class="section-title"><span class="highlight">よくある質問</span></h2>
+            <div class="faq-list">
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>仕様が固まっていなくても相談できますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            はい、むしろ初期段階からのご相談を推奨しています。事業計画書や簡単なメモ、口頭での説明だけでも問題ありません。
+                            要件定義から一緒に進めることで、市場に刺さるプロダクトを設計できます。初回MTGで要件整理とスコープ提案を行います。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>開発したシステムの権利は誰のものになりますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            基本的に、開発したシステムの所有権はお客様に帰属します。レベニューシェア期間中は、
+                            収益の一部をシェアいただく形ですが、知的財産権や事業の主導権は全てお客様のものです。
+                            契約終了後は完全に独立したビジネスとして運営できます。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>途中でピボットしたい場合、追加費用は発生しますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            初期のデポジット範囲内であれば、方向転換や仕様変更にも柔軟に対応します。
+                            PMF検証フェーズでは仮説検証が重要なため、ピボットを前提とした開発体制を組んでいます。
+                            大幅な機能追加の場合は別途ご相談となりますが、基本的には伴走スタンスで対応します。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>資金調達のピッチ資料作成もサポートしてもらえますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            はい、デモ動画の撮影、プロダクト説明資料、技術スタックの説明など、
+                            投資家向けの資料作成もサポートします。実際に複数のクライアント様が、
+                            弊社の開発したプロトタイプを使って資金調達に成功されています。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>開発後の保守・運用はどうなりますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            レベニューシェア期間中は、バグ修正や軽微な機能改善を無償で対応します。
+                            サーバー監視、セキュリティアップデート、ユーザーサポート体制の構築まで、
+                            事業成長に必要な技術面を継続的にサポートします。
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <div class="faq-question">
+                        <h3>事業が失敗した場合、デポジットは返金されますか？</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            デポジットは開発着手時の保証金のため、返金は原則ございません。
+                            ただし、開発開始前のキャンセルや、弊社側の事情による中断の場合は、
+                            状況に応じて協議させていただきます。リスクを共有するパートナーシップとして、
+                            成功に向けて全力でコミットします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- キャンペーンブロック (更新) -->
+    <section id="campaign" class="section campaign">
+        <div class="container">
+            <div class="campaign-content glass-card">
+                <div class="campaign-header">
+                    <div class="campaign-badge pulse">
+                        <i class="fas fa-bolt"></i>
+                        <span>先着5社限定</span>
+                    </div>
+                    <h2 class="campaign-title">
+                        <span class="campaign-title-main">デポジット費用</span>
+                        <span class="campaign-title-highlight">30万円OFF</span>
+                    </h2>
+                    <p class="campaign-subtitle">今だけの特別キャンペーン</p>
+                </div>
+                <div class="campaign-body">
+                    <div class="campaign-price-comparison">
+                        <div class="price-before">
+                            <span class="price-label">通常</span>
+                            <span class="price-value strikethrough">80万円</span>
+                        </div>
+                        <div class="price-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="price-after">
+                            <span class="price-label">キャンペーン価格</span>
+                            <span class="price-value highlight">50万円</span>
+                            <span class="price-save">30万円お得！</span>
+                        </div>
+                    </div>
+                    <div class="campaign-description">
+                        <p class="campaign-lead">
+                            <strong>本気で事業を始めたい方へ。</strong><br>
+                            通常200万円〜500万円かかる開発を、わずか50万円でスタートできる最後のチャンスです。
+                        </p>
+                        <div class="campaign-features">
+                            <div class="campaign-feature">
+                                <i class="fas fa-rocket"></i>
+                                <div class="feature-content">
+                                    <h4>最短2週間でローンチ</h4>
+                                    <p>スピード感を持って市場投入できます</p>
+                                </div>
+                            </div>
+                            <div class="campaign-feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <div class="feature-content">
+                                    <h4>収益が出るまで追加費用なし</h4>
+                                    <p>成功するまで伴走します</p>
+                                </div>
+                            </div>
+                            <div class="campaign-feature">
+                                <i class="fas fa-users"></i>
+                                <div class="feature-content">
+                                    <h4>既に12社が成功</h4>
+                                    <p>実績あるノウハウで支援します</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="campaign-cta">
+                        <div class="campaign-urgency">
+                            <i class="fas fa-clock"></i>
+                            <span>残り枠: <strong>2社</strong> / キャンペーン終了まで: <strong>14日</strong></span>
+                        </div>
+                        <a href="#contact" class="campaign-button mega-cta">
+                            <span class="cta-text">今すぐ無料相談を申し込む</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <p class="campaign-note-small">
+                            ※ 相談は完全無料。強引な営業は一切ありません。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CVブロック -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="contact-content glass-card">
+                <div class="contact-text">
+                    <h2 class="contact-title">まずはお気軽にご相談ください</h2>
+                    <p class="contact-description">
+                        アイデアをお持ちで、資金がない、技術力がない、そんな方でも大丈夫です。
+                        一緒に素晴らしいサービスを作り上げていきましょう。
+                    </p>
+                    <div class="contact-features">
+                        <div class="contact-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>初期費用0円で開発開始</span>
+                        </div>
+                        <div class="contact-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>無料相談・企画提案</span>
+                        </div>
+                        <div class="contact-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24時間以内に返信</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-actions">
+                    <a href="https://line.me/R/ti/p/@yourlineid" class="line-button" target="_blank">
+                        <i class="fab fa-line"></i>
+                        <div class="line-button-content">
+                            <span class="line-button-title">公式LINEで相談する</span>
+                            <span class="line-button-subtitle">24時間受付中</span>
+                        </div>
+                    </a>
+                    <div class="contact-note">
+                        <i class="fas fa-info-circle"></i>
+                        <span>お問い合わせは無料です。まずはお気軽にどうぞ。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <h3>Alchemy Stars</h3>
+                        <p>レベニューシェア型システム開発サービス</p>
+                    </div>
+                    <div class="footer-links">
+                        <div class="footer-link-group">
+                            <h4>サービス</h4>
+                            <ul>
+                                <li><a href="#about">サービス概要</a></li>
+                                <li><a href="#benefits">メリット</a></li>
+                                <li><a href="#examples">製作可能な例</a></li>
+                                <li><a href="#plans">選べるプラン</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-link-group">
+                            <h4>サポート</h4>
+                            <ul>
+                                <li><a href="#flow">利用の流れ</a></li>
+                                <li><a href="#post-scale">スケール後の方針</a></li>
+                                <li><a href="#faq">よくある質問</a></li>
+                                <li><a href="#contact">お問い合わせ</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-link-group">
+                            <h4>会社情報</h4>
+                            <ul>
+                                <li><a href="#">会社概要</a></li>
+                                <li><a href="#">プライバシーポリシー</a></li>
+                                <li><a href="#">利用規約</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-social">
+                        <a href="#" aria-label="LINE"><i class="fab fa-line"></i></a>
+                        <a href="#" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                    <div class="footer-copyright">
+                        <p>&copy; 2024 Alchemy Stars. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <div class="side-nav-dot active" data-target="top" data-label="TOP"></div>
+        <div class="side-nav-dot" data-target="about" data-label="サービス概要"></div>
+        <div class="side-nav-dot" data-target="revenue-share" data-label="仕組み"></div>
+        <div class="side-nav-dot" data-target="examples" data-label="製作例"></div>
+        <div class="side-nav-dot" data-target="benefits" data-label="メリット"></div>
+        <div class="side-nav-dot" data-target="comparison" data-label="他社比較"></div>
+        <div class="side-nav-dot" data-target="team" data-label="代表紹介"></div>
+        <div class="side-nav-dot" data-target="plans" data-label="料金プラン"></div>
+        <div class="side-nav-dot" data-target="post-scale" data-label="成長後"></div>
+        <div class="side-nav-dot" data-target="flow" data-label="流れ"></div>
+        <div class="side-nav-dot" data-target="faq" data-label="FAQ"></div>
+        <div class="side-nav-dot" data-target="campaign" data-label="キャンペーン"></div>
+        <div class="side-nav-dot" data-target="contact" data-label="お問い合わせ"></div>
+    </div>
+
+    <!-- フローティングキャンペーンボタン -->
+    <a href="#campaign" class="floating-campaign-btn" aria-label="キャンペーン詳細を見る">
+        <div class="floating-btn-content">
+            <div class="floating-btn-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="floating-btn-text">
+                <span class="floating-btn-main">デポジット割引中！</span>
+                <span class="floating-btn-sub">50万円でスタート可能</span>
+            </div>
+        </div>
+        <div class="floating-btn-pulse"></div>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
